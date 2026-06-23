@@ -1,3 +1,4 @@
 # SINTAM-REALTIME-SPEAK
 - Real-time audio capture
 - Google Speech Recognition integration
+- Sinhala to Tamil translation via Google Translate
