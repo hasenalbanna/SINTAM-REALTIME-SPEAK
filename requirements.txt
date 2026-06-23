@@ -1,0 +1,9 @@
+SpeechRecognition
+googletrans==4.0.0-rc1
+gTTS
+pyaudio
+playsound==1.2.2
+fastapi
+uvicorn
+websockets
+jinja2
