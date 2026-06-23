@@ -53,6 +53,7 @@ async def websocket_endpoint(websocket: WebSocket):
 def run_translation_loop():
     recognizer = sr.Recognizer()
     recognizer.pause_threshold = 0.6  # Reduced to speed up detection of sentence end
+    recognizer.energy_threshold = 3000 # Increased to ignore background noise
     translator = Translator()
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
