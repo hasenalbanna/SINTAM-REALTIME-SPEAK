@@ -6,3 +6,4 @@
 - Background thread audio playback
 - FastAPI websocket server
 - Glassmorphism UI dashboard
+- Live transcription updates
