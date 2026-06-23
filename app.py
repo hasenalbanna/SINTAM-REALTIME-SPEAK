@@ -10,6 +10,8 @@ from googletrans import Translator
 from gtts import gTTS
 import playsound
 import uvicorn
+import requests
+import json
 
 app = FastAPI(title="Real-time Converter Dashboard")
 
@@ -18,6 +20,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Store active websockets
 active_connections = []
+COLAB_URL = None
 
 async def broadcast_message(message: dict):
     for connection in active_connections:
@@ -28,12 +31,20 @@ async def broadcast_message(message: dict):
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
+    global COLAB_URL
     await websocket.accept()
     active_connections.append(websocket)
     try:
         while True:
-            # Keep connection alive
+            # Keep connection alive and receive data
             data = await websocket.receive_text()
+            try:
+                msg = json.loads(data)
+                if msg.get("type") == "colab_url":
+                    COLAB_URL = msg.get("url")
+                    print(f"Colab URL updated to: {COLAB_URL}")
+            except:
+                pass
     except Exception as e:
         print("WebSocket disconnected")
     finally:
@@ -60,12 +71,31 @@ def run_translation_loop():
                 
                 asyncio.run(broadcast_message({"type": "status", "text": "Processing..."}))
                 
-                sinhala_text = recognizer.recognize_google(audio, language="si-LK")
+                global COLAB_URL
+                if COLAB_URL:
+                    print("Sending to Colab for processing...")
+                    # Save audio to temp wav to send
+                    wav_data = audio.get_wav_data()
+                    with tempfile.NamedTemporaryFile(delete=False, suffix=".wav") as temp_wav:
+                        temp_wav.write(wav_data)
+                        temp_wav_path = temp_wav.name
+                    
+                    try:
+                        with open(temp_wav_path, "rb") as f:
+                            response = requests.post(f"{COLAB_URL}/process_audio", files={"file": f})
+                            result = response.json()
+                            sinhala_text = result.get("sinhala", "")
+                            tamil_text = result.get("tamil", "")
+                    finally:
+                        os.remove(temp_wav_path)
+                else:
+                    sinhala_text = recognizer.recognize_google(audio, language="si-LK")
+                    translation = translator.translate(sinhala_text, src='si', dest='ta')
+                    tamil_text = translation.text
+                
                 print(f"Sinhala: {sinhala_text}")
                 asyncio.run(broadcast_message({"type": "transcription", "language": "Sinhala", "text": sinhala_text}))
 
-                translation = translator.translate(sinhala_text, src='si', dest='ta')
-                tamil_text = translation.text
                 print(f"Tamil: {tamil_text}")
                 asyncio.run(broadcast_message({"type": "translation", "language": "Tamil", "text": tamil_text}))
 
