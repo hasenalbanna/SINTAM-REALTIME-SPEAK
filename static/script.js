@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const tamilBox = document.getElementById("tamil-text");
     const visualizer = document.getElementById("visualizer");
     const errorToast = document.getElementById("error-toast");
+    const colabBtn = document.getElementById("connect-colab");
+    const colabInput = document.getElementById("colab-url");
 
     // Connect to FastAPI WebSocket
     const ws = new WebSocket(`ws://${window.location.host}/ws`);
@@ -12,6 +14,16 @@ document.addEventListener("DOMContentLoaded", () => {
     ws.onopen = () => {
         statusText.innerText = "Connected to Engine";
     };
+
+    colabBtn.addEventListener("click", () => {
+        const url = colabInput.value.trim();
+        if (url && ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: "colab_url", url: url }));
+            colabBtn.innerText = "Connected!";
+            colabBtn.style.background = "var(--success)";
+            setTimeout(() => { colabBtn.innerText = "Use Colab GPU"; colabBtn.style.background = ""; }, 2000);
+        }
+    });
 
     ws.onmessage = (event) => {
         const data = JSON.parse(event.data);
