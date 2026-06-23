@@ -5,3 +5,4 @@
 - gTTS audio synthesis
 - Background thread audio playback
 - FastAPI websocket server
+- Glassmorphism UI dashboard
