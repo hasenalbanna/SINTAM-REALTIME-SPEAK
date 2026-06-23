@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinhala to Tamil Real-time Converter</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container glass">
+        <header>
+            <h1>AI Voice Translator</h1>
+            <div class="status-badge" id="status-badge">
+                <span class="pulse"></span>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <div class="translation-container">
+            <!-- Sinhala Source -->
+            <div class="card source-card glass-panel">
+                <div class="card-header">
+                    <img src="https://flagcdn.com/w40/lk.png" alt="Sri Lanka Flag" class="flag">
+                    <h2>Sinhala (Source)</h2>
+                </div>
+                <div class="text-box">
+                    <p id="sinhala-text" class="placeholder">Waiting for you to speak...</p>
+                </div>
+            </div>
+
+            <!-- Translation Arrow Animation -->
+            <div class="arrow-container">
+                <div class="arrow"></div>
+            </div>
+
+            <!-- Tamil Translation -->
+            <div class="card dest-card glass-panel">
+                <div class="card-header">
+                    <img src="https://flagcdn.com/w40/in.png" alt="Tamil Flag" class="flag">
+                    <h2>Tamil (Translation)</h2>
+                </div>
+                <div class="text-box">
+                    <p id="tamil-text" class="placeholder">Translation will appear here...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Visualizer -->
+        <div class="visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        
+        <div class="error-toast" id="error-toast"></div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
