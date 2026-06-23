@@ -4,3 +4,4 @@
 - Sinhala to Tamil translation via Google Translate
 - gTTS audio synthesis
 - Background thread audio playback
+- FastAPI websocket server
